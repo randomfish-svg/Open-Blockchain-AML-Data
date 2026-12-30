@@ -6,13 +6,17 @@
 
 ## Dataset at a glance
 
+<!-- release-summary:start -->
 | Address records | Entities | Chain codes | Entity categories |
 | ---: | ---: | ---: | ---: |
-| **99,142,086** | **458** | **74** | **12** |
+| **101,149,135** | **458** | **76** | **12** |
 
-Figures from [v2026.12.28](https://github.com/randomfish-svg/Open-Blockchain-AML-Data/releases/tag/v2026.12.28) · SQLite schema v5 · 3.03 GB compressed · 5.43 GB unpacked
+[v2026.12.30](https://github.com/randomfish-svg/Open-Blockchain-AML-Data/releases/tag/v2026.12.30) · SQLite schema v5 · 3.10 GB compressed · 5.55 GB unpacked
 
-This snapshot includes **87,884,422 Bitcoin**, **8,158,162 Ethereum** and **2,615,111 TRON** records. Each record links an address and chain code to an entity. The same address can appear on multiple chains or have more than one attribution.
+This snapshot includes **87,898,765 Bitcoin**, **9,619,287 Ethereum** and **2,787,281 TRON** records. Allow **9 GB** of free space for installation.
+<!-- release-summary:end -->
+
+Each record links an address and chain code to an entity. The same address can appear on multiple chains or have more than one attribution.
 
 > [!IMPORTANT]
 > Some labels come from address clustering. A cluster match is an estimate of association. It cannot establish ownership, illegal activity or sanctions status on its own. Review the source and supporting evidence before drawing conclusions.
@@ -25,7 +29,7 @@ The SQLite snapshots live in [GitHub Releases](https://github.com/randomfish-svg
 
 If you use [Open Blockchain AML](https://github.com/randomfish-svg/Open-Blockchain-AML#quick-start), start the desktop app or local API. Both install wallet labels on first launch and check for updates on subsequent launches.
 
-For a **database-only download**, run the same installer from the application repository. These commands use Git and Python 3.14 on Linux or macOS. Allow about **9 GB** of free space for the current release.
+For a **database-only download**, run the same installer from the application repository. These commands use Git and Python 3.14 on Linux or macOS.
 
 ```bash
 git clone https://github.com/randomfish-svg/Open-Blockchain-AML.git
@@ -50,7 +54,7 @@ For manual installation, download every numbered part from the same release. Ver
 
 ## Look up an address
 
-Open `data/databases/labels.db` with a SQLite client. Use the `addresses` view for lookups. This example matches an active Ethereum record by chain and address.
+Open `data/databases/labels.db` with a SQLite client. Use the `addresses` view for lookups. This example looks for an active Ethereum record by chain and address.
 
 ```sql
 SELECT a.chain, e.name AS entity, c.name AS category, a.role
@@ -62,11 +66,13 @@ WHERE a.chain = 'eth'
   AND a.is_active = 1;
 ```
 
-Result in v2026.12.28
+<!-- lookup-result:start -->
+Result in v2026.12.30
 
 | chain | entity | category | role |
 | --- | --- | --- | --- |
 | eth | binance | exchange | hot |
+<!-- lookup-result:end -->
 
 Use lowercase for EVM addresses and preserve the case of Bitcoin Base58 addresses. The query above uses an exact chain match. The [application lookup](https://github.com/randomfish-svg/Open-Blockchain-AML/blob/main/src/services/labels.py) also considers records explicitly marked `is_evm_shared` when an exact EVM match is missing.
 
